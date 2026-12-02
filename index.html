@@ -715,12 +715,15 @@ document.addEventListener("play", (e) => {
 }, true);
 
 /* Lien direct vers un service : …/#voix-off, …/#sponsoring, etc. */
-function focusHash() {
+function focusHash(e) {
   const id = decodeURIComponent(location.hash.slice(1));
   const el = id && document.getElementById(id);
   if (!el || !el.classList.contains("card")) return;
   el.classList.add("in");
+  const root = document.documentElement;
+  if (!e) root.style.scrollBehavior = "auto"; // arrivée par un lien : saut direct, sans défilement animé
   el.scrollIntoView({ block: "start" });
+  root.style.scrollBehavior = "";
   el.classList.remove("flash");
   void el.offsetWidth;
   el.classList.add("flash");
@@ -729,7 +732,11 @@ window.addEventListener("hashchange", focusHash);
 
 L = initialLang();
 render(true);
-if (location.hash) requestAnimationFrame(focusHash);
+if (location.hash) {
+  // On attend les polices (au plus 1 s) pour que la position de la carte soit la bonne
+  const ready = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1000))]) : Promise.resolve();
+  ready.then(() => requestAnimationFrame(() => focusHash()));
+}
 })();
 </script>
 </body>
