@@ -1,51 +1,9 @@
-# Ecom Growth Studio : site vitrine
+# Ecom Growth Studio : ancienne adresse GitHub Pages
 
-Une seule page, en français et en arabe, où le client voit **tout de suite** tous les services et les prix, et commande en un clic sur **Instagram** ou **WhatsApp**. Pas de formulaire, pas de compte, pas de base de données.
+Le site d'Ecom Growth Studio est maintenant sur **https://ecom-growth-studio.vercel.app** : même design « direct » (tous les services et les prix dès l'ouverture, boutons Instagram et WhatsApp), mais **géré depuis l'admin** (`/admin`) : prix, services, textes, réalisations.
 
-- Adresse du site : https://ademboumella.github.io/ecomgrowthstudio/
-- Hébergement : GitHub Pages (gratuit)
+Cette page (https://ademboumella.github.io/ecomgrowthstudio/) ne fait plus que **rediriger** vers ce site, en gardant :
+- la langue : `?lang=ar` ouvre `ecom-growth-studio.vercel.app/ar` ;
+- le service demandé : `#voix-off` ouvre la carte Voix off.
 
-## Liens utiles
-
-| Lien | Ce qu'il ouvre |
-|---|---|
-| `https://ademboumella.github.io/ecomgrowthstudio/` | le site (français, ou arabe si le téléphone est en arabe) |
-| `…/ecomgrowthstudio/?lang=ar` | le site directement en arabe |
-| `…/ecomgrowthstudio/#voix-off` | le site ouvert directement sur la voix off (pour la pub Voice Over) |
-| `#sponsoring`, `#montage-video`, `#sites-web`, `#services-etudiants`, `#applications-logiciels` | les autres services |
-
-## Modifier un prix, un service, un texte
-
-Tout est dans `index.html`, en haut du script, dans la partie **« À MODIFIER ICI »** :
-
-- `CONTACT` : compte Instagram, numéro WhatsApp, téléphone, email ;
-- `SERVICES` : nom, description, prix et formules de chaque service, en français (`fr`) et en arabe (`ar`) ;
-  - prix fixe : `price: { now: 1000, old: 1500 }` (`old` = prix barré, facultatif) ;
-  - prix selon le budget du client : `price: "budget"` ;
-  - prix sur devis : `price: "quote"` ;
-- `WORKS` : les réalisations (vidéos et images du dossier `assets`) ;
-- `FAQ` : les questions fréquentes.
-
-## Publier une modification
-
-Dans ce dossier :
-
-```powershell
-git add -A
-```
-```powershell
-git commit -m "Mise à jour des prix"
-```
-```powershell
-git push
-```
-
-Le site en ligne se met à jour tout seul en une minute environ.
-
-## Contenu du dossier `assets`
-
-- `logo.png`, `favicon.png`, `apple-touch-icon.png`, `icon-512.png` : le logo rond EG ;
-- `og.jpg` : l'image qui s'affiche quand on partage le lien (WhatsApp, Facebook, Instagram) ;
-- `pub-voice-over.mp4`, `pub-ta-boutique.mp4`, `reel-etudiants.mp4` (+ leurs images `.jpg`) : les vidéos des réalisations, compressées pour le web ;
-- `voix-darija.mp3` : l'extrait de voix off en Darija (vraie voix, sans IA) ;
-- `smartmenu-*.jpg` : captures de l'application SmartMenu.
+Le dossier `assets` contient encore les fichiers de la première version (logos, vidéos, extrait audio). Ils ne sont plus utilisés par la redirection ; les vidéos du site Vercel sont dans `public/realisations` du projet `ecom-growth-studio`.
